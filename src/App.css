@@ -25,14 +25,10 @@
 html,
 body {
   margin: 0;
-  padding: 0;
-  font-size: 16px;
-  /* Menggunakan Inter untuk body text agar lebih bersih & modern */
-  font-family: 'Inter', 'Nunito Sans', sans-serif; 
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #f8fafc;
+  color: #0f172a;
   scroll-behavior: smooth;
-  background-color: var(--bg-primary); /* Update ke Dark Mode */
-  color: var(--text-primary);          /* Update warna teks */
-  overflow-x: hidden;                  /* Mencegah scroll samping di HP */
 }
 
 /* --- 4. LAYOUT WRAPPER (Updated for Responsiveness) --- */

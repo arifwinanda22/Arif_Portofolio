@@ -25,8 +25,9 @@ function Home() {
         <Header />
         
         {/* Saya kembalikan urutan ini sesuai kode lama kamu (Portofolio dulu, baru About) */}
-        <Portofolio />
         <About />
+        <Portofolio />
+        
 
         {/* Footer tidak perlu di sini karena sudah ada di App.jsx */}
     </motion.div> 

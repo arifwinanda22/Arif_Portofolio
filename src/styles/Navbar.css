@@ -1,97 +1,96 @@
-nav {
-  background-color: #222831;
-  color: #fff;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  text-transform: uppercase;
-}
-nav > .wrapper {
+/* src/styles/Navbar.css */
+.floating-navbar-wrapper {
+  position: fixed;
+  top: 20px;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
+  padding: 0 20px;
+}
+
+.floating-navbar {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  width: 100%;
+  max-width: 1140px;
+  border-radius: 50px;
+  padding: 12px 28px;
+  display: flex;
   align-items: center;
-}
-
-.menu {
-  width: 35%;
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-}
-.logo > a {
-  color: #fff;
-  text-decoration: none;
-  font-size: 1.5rem;
-  font-weight: 900;
-  letter-spacing: 8px;
-}
-.menu > ul {
-  display: flex;
-  list-style-type: none;
-  margin: 0px;
-  padding: 0px;
   justify-content: space-between;
-  transition: all 0.3s ease;
-  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.8);
 }
 
-.menu > ul > li > a {
+.floating-navbar .logo a {
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: #0f172a;
   text-decoration: none;
-  color: #fff;
+  letter-spacing: 1px;
 }
-nav > .wrapper > button {
-  cursor: pointer;
+
+.floating-navbar .menu ul {
+  display: flex;
+  list-style: none;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+}
+
+.floating-navbar .menu ul li a {
+  color: #334155;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+}
+
+.floating-navbar .menu ul li a:hover {
+  color: #0284c7;
+}
+
+.nav-cta-btn {
+  background: linear-gradient(135deg, #0284c7, #2563eb);
+  color: #ffffff;
+  padding: 10px 22px;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nav-cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.3);
+}
+
+.menu-toggle {
   display: none;
-  position: absolute;
-  right: 10px;
-  top: 10px;
-  border: 0px;
-  background-color: transparent;
-  padding: 0px;
-}
-nav > .wrapper > button > svg {
-  color: #fff;
-  font-size: 50px;
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  color: #0f172a;
+  cursor: pointer;
 }
 
-.menu.tampil > ul {
-  display: flex !important; /* Lebih aman daripada inline */
-  flex-direction: column;
-}
-
-@media only screen and (max-width: 1000px) {
-  .menu > ul {
+@media (max-width: 768px) {
+  .menu-toggle { display: block; }
+  .nav-cta-btn { display: none; }
+  .floating-navbar .menu {
     display: none;
+    position: absolute;
+    top: 75px;
+    left: 20px;
+    right: 20px;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
   }
-  .menu.tampil > ul {
-    display: inline;
-  }
-  .menu {
-    text-align: right;
-  }
-  nav > .wrapper > button {
-    display: inline;
-  }
-  .menu > ul {
-    flex-direction: column;
-    background-color: #000;
-    width: 100%;
-    position: fixed;
-    top: 70px;
-    left: 0;
-  }
-  .menu > ul > li {
-    text-align: left;
-    cursor: pointer;
-  }
-  .menu > ul > li > a {
-    display: inline-block;
-    padding: 15px 20px 15px 50px;
-    width: 100%;
-  }
-  .menu > ul > li > a:hover {
-    background-color: #222831;
-  }
+  .floating-navbar .menu.tampil { display: block; }
+  .floating-navbar .menu ul { flex-direction: column; gap: 15px; text-align: center; }
 }

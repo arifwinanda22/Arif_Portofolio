@@ -1,38 +1,45 @@
-import { useState } from 'react'
-import '../styles/Navbar.css'
-import { FaBars } from 'react-icons/fa'
-import { HashLink } from 'react-router-hash-link'
-import {Link} from 'react-router-dom'
-
+// src/components/Navbar.jsx
+import { useState } from "react";
+import "../styles/Navbar.css";
+import { FaBars } from "react-icons/fa";
+import { IoMdClose } from "react-icons/io";
+import { HashLink } from "react-router-hash-link";
+import { Link } from "react-router-dom";
+import cvFile from "../assets/CV_ATS_Arif Winanda Lubis (1).pdf";
 
 function Navbar() {
-  const [menuTampil, setMenuTampil] = useState(false)
+  const [statusTampil, setStatusTampil] = useState("");
 
-  const toggleMenu = () => {
-    setMenuTampil(!menuTampil)
+  function tampilMenu() {
+    setStatusTampil(statusTampil === "" ? "tampil" : "");
   }
 
   return (
-    <nav>
-      <div className="wrapper">
+    <nav className="floating-navbar-wrapper">
+      <div className="floating-navbar">
         <div className="logo">
-          <Link to="/">Rif's Media</Link>
+          <Link to="/">ARIF&apos;S PORTFOLIO</Link>
         </div>
 
-        <div className={`menu ${menuTampil ? 'tampil' : ''}`}>
+        <button className="menu-toggle" onClick={tampilMenu}>
+          {statusTampil === "" ? <FaBars /> : <IoMdClose />}
+        </button>
+
+        <div className={`menu ${statusTampil}`} onClick={tampilMenu}>
           <ul>
-            <li><HashLink to="/#portofolio" onClick={() => setMenuTampil(false)}>Portofolio</HashLink></li>
-            <li><HashLink to="/#about" onClick={() => setMenuTampil(false)}>About</HashLink></li>
-            <li><Link to="/experience" onClick={() => setMenuTampil(false)}>Experience</Link></li>
+            <li><HashLink to="/#home">Home</HashLink></li>
+            <li><HashLink to="/#about">About</HashLink></li>
+            <li><HashLink to="/#portfolio">Projects</HashLink></li>
+            <li><Link to="/experience">Experience</Link></li>
           </ul>
         </div>
 
-        <button onClick={toggleMenu}>
-          <FaBars />
-        </button>
+        <a href={cvFile} download="CV_Arif_Winanda_Lubis.pdf" className="nav-cta-btn">
+          Download CV
+        </a>
       </div>
     </nav>
-  )
+  );
 }
 
-export default Navbar
+export default Navbar;

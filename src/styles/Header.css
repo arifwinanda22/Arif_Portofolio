@@ -1,207 +1,226 @@
 /* src/styles/Header.css */
-
-/* --- 1. Container Utama Header (Background) --- */
-header {
+.hero-modern {
   position: relative;
-  width: 100%;
-  min-height: 100vh; /* Full layar */
+  min-height: 100vh;
+  padding: 140px 24px 80px;
+  background: radial-gradient(circle at 15% 20%, #e0f2fe 0%, #f0fdf4 45%, #f8fafc 100%);
   display: flex;
-  align-items: center; /* Vertikal Center */
-  justify-content: center;
-  
-  background-image: url('../assets/background.jpg'); 
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  
-  /* Fallback jika gambar tidak ada (Gradient Gelap Modern) */
-  background-color: var(--bg-primary); 
-  
-  padding: 0 20px;
-  overflow: hidden; /* Mencegah scrollbar horizontal jika animasi keluar layar */
+  align-items: center;
+  overflow: hidden;
 }
 
-/* Overlay Hitam Transparan (Agar teks terbaca jelas di atas gambar) */
-.header-overlay {
+/* Efek pola grid halus pada background desktop */
+.hero-bg-grid {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
+  background-image: linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+.hero-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1140px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: #ffffff;
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0284c7;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.1);
+  margin-bottom: 20px;
+}
+
+.hero-title {
+  font-size: 3rem;
+  line-height: 1.18;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 20px;
+}
+
+.hero-title .highlight-text {
+  background: linear-gradient(120deg, #0284c7, #10b981);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: #475569;
+  margin-bottom: 32px;
+  max-width: 540px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.btn-primary {
+  background: #10b981;
+  color: #ffffff;
+  padding: 14px 28px;
+  border-radius: 30px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
+  transition: all 0.25s ease;
+}
+
+.btn-primary:hover {
+  background: #059669;
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: #0f172a;
+  padding: 14px 28px;
+  border-radius: 30px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid #cbd5e1;
+  transition: all 0.25s ease;
+}
+
+.btn-secondary:hover {
+  background: #f1f5f9;
+  transform: translateY(-2px);
+}
+
+.hero-socials {
+  display: flex;
+  gap: 18px;
+}
+
+.hero-socials a {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #334155;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  transition: all 0.2s ease;
+}
+
+.hero-socials a:hover {
+  color: #0284c7;
+  transform: translateY(-3px);
+}
+
+/* Sisi Kanan: Bingkai Foto Profil & Kartu Mengambang */
+.hero-right {
+  display: flex;
+  justify-content: center;
+}
+
+.profile-showcase-card {
+  position: relative;
+  width: 340px;
+  height: 410px;
+  border-radius: 28px;
+  background: linear-gradient(145deg, #ffffff, #e2e8f0);
+  padding: 12px;
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.18);
+}
+
+.main-profile-photo {
   width: 100%;
   height: 100%;
-  /* Gradient overlay: Gelap di kiri, agak terang di kanan */
-  background: linear-gradient(90deg, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.7) 100%);
-  z-index: 1;
-}
-
-/* --- 2. Jumbotron (Flex Container) --- */
-.header-jumbotron {
-  position: relative;
-  z-index: 2; /* Di atas overlay */
-  display: flex;
-  flex-direction: row; /* Kiri - Kanan */
-  align-items: center;
-  justify-content: space-between; /* Jarak maksimal antara teks dan gambar */
-  width: 100%;
-  max-width: 1100px; /* Lebar konten maksimal */
-  gap: 50px;
-}
-
-/* --- 3. Bagian Kiri (Teks) --- */
-.header-content {
-  flex: 1; /* Mengambil ruang sisa */
-  text-align: left; /* Rata Kiri */
-}
-
-.header-content h3 {
-  font-family: 'Inter', sans-serif;
-  font-size: 3.5rem;
-  font-weight: 800;
-  color: var(--text-primary);
-  margin: 0 0 15px 0;
-  line-height: 1.2;
-  border-bottom: none !important; /* Hapus garis bawah global */
-}
-/* Hapus garis after global */
-.header-content h3::after {
-  display: none !important;
-}
-
-.header-content p {
-  font-size: 1.25rem;
-  color: var(--text-secondary);
-  margin-bottom: 30px;
-  font-weight: 400;
-  max-width: 500px; /* Batasi lebar teks agar rapi */
-}
-
-/* --- 4. Bagian Kanan (Gambar) --- */
-.header-image {
-  flex: 1;
-  display: flex;
-  justify-content: flex-end; /* Gambar rapat kanan */
-}
-
-.header-image img {
-  width: 350px; /* Ukuran gambar besar */
-  height: 350px;
   object-fit: cover;
-  border-radius: 30px; /* Sudut membulat modern (squircle) */
-  
-  /* Efek Glass/Border pada Foto */
-  border: 4px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 20px 20px 60px rgba(0, 0, 0, 0.5), 
-              -5px -5px 20px rgba(255, 255, 255, 0.05);
-              
-  transition: transform 0.3s ease;
+  border-radius: 20px;
 }
 
-.header-image img:hover {
-  transform: scale(1.02); /* Sedikit membesar saat hover */
-  border-color: var(--accent-color); /* Border jadi biru neon */
-}
-
-/* --- 5. Social Media --- */
-.socialMedia {
+.floating-badge-card {
+  position: absolute;
+  top: 24px;
+  left: -36px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  padding: 12px 18px;
+  border-radius: 16px;
   display: flex;
-  justify-content: flex-start; /* Rata kiri mengikuti teks */
-  gap: 25px;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 12px 25px rgba(15, 23, 42, 0.12);
 }
 
-.socialMedia a {
-  color: var(--text-secondary);
-  font-size: 2rem;
-  transition: color 0.3s ease;
-  background: transparent;
-  width: auto; height: auto;
+.badge-dot {
+  width: 10px;
+  height: 10px;
+  background: #10b981;
+  border-radius: 50%;
 }
 
-/* --- 6. RESPONSIF (HP & Tablet) --- */
-@media only screen and (max-width: 900px) {
-  .header-jumbotron {
-    flex-direction: column-reverse; /* Gambar di atas, Teks di bawah (atau sebaliknya) */
+.floating-badge-card strong {
+  display: block;
+  font-size: 0.85rem;
+  color: #0f172a;
+}
+
+.floating-badge-card p {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.floating-project-preview {
+  position: absolute;
+  bottom: -20px;
+  right: -28px;
+  background: #ffffff;
+  padding: 10px;
+  border-radius: 18px;
+  width: 210px;
+  box-shadow: 0 15px 30px rgba(15, 23, 42, 0.15);
+}
+
+.floating-project-preview img {
+  width: 100%;
+  height: 95px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 8px;
+}
+
+.preview-info span {
+  display: block;
+  font-size: 0.7rem;
+  color: #0284c7;
+  font-weight: 600;
+}
+
+.preview-info strong {
+  font-size: 0.82rem;
+  color: #0f172a;
+}
+
+@media (max-width: 960px) {
+  .hero-container {
+    grid-template-columns: 1fr;
     text-align: center;
-    justify-content: center;
-    gap: 30px;
-    padding-top: 80px; /* Ruang untuk navbar */
   }
-
-  .header-content {
-    text-align: center; /* Di HP teks jadi tengah */
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  
-  .header-content h3 {
-    font-size: 2.5rem;
-  }
-  
-  .header-image {
-    justify-content: center;
-  }
-
-  .header-image img {
-    width: 200px;
-    height: 200px;
-  }
-  
-  .socialMedia {
-    justify-content: center; /* Sosmed tengah di HP */
-  }
-}
-
-.rotating-text-wrapper {
-  display: flex;
-  align-items: center; /* Rata tengah vertikal */
-  flex-wrap: wrap; /* Agar aman di layar kecil */
-  font-family: 'Inter', sans-serif;
-  font-size: 1.8rem; /* Sedikit diperbesar agar jelas */
-  margin-bottom: 20px;
-  gap: 8px; /* Jarak antara "I am a" dan Role */
-  min-height: 50px; /* Mencegah layout naik-turun saat teks ganti */
-}
-
-.static-text {
-  color: var(--text-secondary);
-  font-weight: 400;
-  white-space: nowrap; /* "I am a" tidak boleh turun baris */
-}
-
-/* Area teks dinamis */
-.dynamic-text-area {
-  display: inline-flex;
-  min-width: 300px; /* Memberi ruang agar teks panjang tidak menggeser layout */
-  justify-content: flex-start;
-}
-
-.dynamic-text {
-  color: var(--accent-color); /* Warna Biru Neon */
-  font-weight: 700;
-  /* HAPUS position: absolute yang bikin tumpuk */
-}
-
-/* Deskripsi */
-.description-text {
-  font-size: 1.1rem;
-  color: var(--text-secondary);
-  margin-bottom: 30px;
-  line-height: 1.6;
-}
-
-/* --- RESPONSIF HP --- */
-@media only screen and (max-width: 900px) {
-  .rotating-text-wrapper {
-    justify-content: center; /* Tengah di HP */
-    font-size: 1.3rem;
-  }
-  
-  .dynamic-text-area {
-    min-width: auto; /* Reset lebar minimum di HP */
-    width: 100%;
-    justify-content: center; /* Tengah di HP */
-  }
-
-  .header-content h3 {
-    font-size: 2.5rem; /* Sesuaikan ukuran nama */
-  }
+  .hero-subtitle { margin: 0 auto 28px; }
+  .hero-actions, .hero-socials { justify-content: center; }
+  .floating-badge-card { left: 10px; }
+  .floating-project-preview { right: 10px; }
 }

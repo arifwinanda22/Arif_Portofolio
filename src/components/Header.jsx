@@ -1,132 +1,78 @@
 // src/components/Header.jsx
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import profilePicture from '../assets/PP2.jpg'; 
-import '../styles/Header.css';
-
-// 1. UPDATE IMPORT: Tambahkan FaFilePdf
-import { FaGithub, FaLinkedin, FaInstagram, FaFilePdf } from 'react-icons/fa';
-
-// 2. IMPORT FILE CV (Pastikan file ini ada di folder src/assets/)
-// import cvFile from '../assets/CV_Arif_Winanda_Lubis.pdf'; 
-import cvFile from '../assets/CV_ATS_Arif Winanda Lubis (1).pdf';  
-
-// Array peran/roles yang akan ditampilkan secara bergantian
-
-const roles = [
-  "Information Technology Fresh Graduate from Telkom University",
-  "Web Developer Enthusiast",
-  "Backend Enthusiast",
-  "AI Enthusiast",
-  "IoT Enthusiast"
-];
+import "../styles/Header.css";
+import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
+import { HashLink } from "react-router-hash-link";
+import profilePic from "../assets/PP2.jpg";
+import sanditelImg from "../assets/Sanditel.png";
 
 function Header() {
-  const [index, setIndex] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setIndex((prevIndex) => (prevIndex + 1) % roles.length);
-    }, 3000); 
-    return () => clearInterval(interval);
-  }, []);
-
   return (
-    <header>
-      <div className="header-overlay"></div>
+    <header id="home" className="hero-modern">
+      <div className="hero-bg-grid"></div>
+      <div className="hero-container">
+        {/* Sisi Kiri: Perkenalan & CTA */}
+        <div className="hero-left">
+          <div className="hero-badge">
+            <span>IT DEVELOPER &amp; BACKEND ENTHUSIAST</span>
+          </div>
 
-      <div className="header-jumbotron">
-        
-        {/* BAGIAN KIRI */}
-        <motion.div 
-          className="header-content"
-          initial={{ opacity: 0, x: -50 }} 
-          animate={{ opacity: 1, x: 0 }}    
-          transition={{ duration: 0.8 }}
-        >
-          <h3>Arif Winanda Lubis</h3>
-          
-          {/* Container Teks Bergerak */}
-          <div className="rotating-text-wrapper">
-            <span className="static-text">I am a </span>
-            
-            {/* Area Teks Berubah */}
-            <div className="dynamic-text-area">
-              <AnimatePresence mode="wait">
-                <motion.span
-                  key={index} 
-                  initial={{ y: 20, opacity: 0 }} 
-                  animate={{ y: 0, opacity: 1 }}  
-                  exit={{ y: -20, opacity: 0 }}   
-                  transition={{ duration: 0.3 }}
-                  className="dynamic-text"
-                >
-                  {roles[index]}
-                </motion.span>
-              </AnimatePresence>
+          <h1 className="hero-title">
+            Hello, I&apos;m <span className="highlight-text">Arif Winanda Lubis</span> innovating building scalable &amp; secure digital solutions.
+          </h1>
+
+          <p className="hero-subtitle">
+            Information Technology Fresh Graduate from Telkom University specializing in Software Development and Backend Architecture, Internet of Things (IoT), Data Analytics, and Risk Management Security. Passionate about creating innovative solutions that drive efficiency and enhance user experiences.
+          </p>
+
+          <div className="hero-actions">
+            <HashLink to="/#portfolio" className="btn-primary">
+              Explore Projects
+            </HashLink>
+            <HashLink to="/#about" className="btn-secondary">
+              About Me
+            </HashLink>
+          </div>
+
+          <div className="hero-socials">
+            <a href="https://github.com/arifwinanda22" target="_blank" rel="noreferrer" aria-label="GitHub">
+              <FaGithub />
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+              <FaLinkedin />
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram">
+              <FaInstagram />
+            </a>
+          </div>
+        </div>
+
+        {/* Sisi Kanan: Visual Profil & Showcase Mockup */}
+        <div className="hero-right">
+          <div className="profile-showcase-card">
+            <img src={profilePic} alt="Arif Winanda Lubis" className="main-profile-photo" />
+
+            {/* Floating Card 1: Pengalaman Sekda Jabar */}
+            <div className="floating-badge-card top-left">
+              <span className="badge-dot"></span>
+              <div>
+                <strong>Ex-IT Developer Intern</strong>
+                <p>Diskominfo Provinsi Jawa Barat</p>
+              </div>
+            </div>
+
+            {/* Floating Card 2: Mini Preview Project */}
+            <div className="floating-project-preview bottom-right">
+              <img src={sanditelImg} alt="Project Preview" />
+              <div className="preview-info">
+                <span>Featured System</span>
+                <strong>Enterprise Asset &amp; Report</strong>
+              </div>
             </div>
           </div>
-
-          <p className="description-text">
-            Passionate about build and learn about any technology and exploring new technologies.
-          </p>
-          
-          {/* Social Media & CV Button */}
-          <div className="socialMedia">
-            {/* Github */}
-            <motion.a 
-                href="https://github.com/arifwinanda22" 
-                target="_blank" rel="noopener noreferrer" 
-                whileHover={{ scale: 1.2, color: "#38bdf8" }}
-            >
-                <FaGithub />
-            </motion.a>
-
-            {/* LinkedIn */}
-            <motion.a 
-                href="https://linkedin.com/in/arif-winanda-190b05270" 
-                target="_blank" rel="noopener noreferrer" 
-                whileHover={{ scale: 1.2, color: "#38bdf8" }}
-            >
-                <FaLinkedin />
-            </motion.a>  
-
-            {/* Instagram */}
-            <motion.a 
-                href="https://www.instagram.com/ariflubis._/" 
-                target="_blank" rel="noopener noreferrer" 
-                whileHover={{ scale: 1.2, color: "#38bdf8" }}
-            >
-                <FaInstagram />
-            </motion.a>
-
-            {/* --- TOMBOL CV PDF --- */}
-            <motion.a 
-                href={cvFile} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                title="Download My CV"
-                whileHover={{ scale: 1.2, color: "#ef4444" }} // Warna merah saat hover (khas PDF)
-            >
-                <FaFilePdf />
-            </motion.a>
-
-          </div>
-        </motion.div>
-
-        {/* BAGIAN KANAN */}
-        <motion.div 
-          className="header-image"
-          initial={{ opacity: 0, x: 50, scale: 0.8 }} 
-          animate={{ opacity: 1, x: 0, scale: 1 }}     
-          transition={{ duration: 0.8, delay: 0.2 }}
-        >
-          <img src={profilePicture} alt="Arif Winanda Lubis" />
-        </motion.div>
-
+        </div>
       </div>
     </header>
-  )
+  );
 }
 
 export default Header;

@@ -25,6 +25,7 @@ import azureLogo from '../assets/azure-logo.png';
 import udemyLogo from '../assets/udemy-logo.png';
 import codingStudioLogo from '../assets/coding-studio-logo.png';
 import sreLogo from '../assets/sre-logo.png';
+import toeflLogo from '../assets/toefl-itp-logo.jpeg';
 
 // ==============================================================
 // Konfigurasi kategori (warna & label)
@@ -139,6 +140,18 @@ const EXPERIENCE_DATA = [
   },
 
   // ---------------- CERTIFICATION ----------------
+  {
+    id: 'cert-toefl-itp',
+    category: 'certification',
+    title: 'TOEFL ITP (Institutional Testing Program) Certification',
+    organization: 'One Stop English Education ',
+    startDate: 'October 2026',
+    endDate: ' October 2028',
+    icon: toeflLogo,
+    points: [
+      'Achieved a TOEFL ITP score of 540, demonstrating advanced proficiency in English language skills across listening, structure, and reading comprehension.',
+    ],
+  },
   {
     id: 'cert-azure-ai',
     category: 'certification',
