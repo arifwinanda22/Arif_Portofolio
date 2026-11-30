@@ -41,10 +41,10 @@ function Header() {
             <a href="https://github.com/arifwinanda22" target="_blank" rel="noreferrer" aria-label="GitHub">
               <FaGithub />
             </a>
-            <a href="https://linkedin.com" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+            <a href="https://www.linkedin.com/in/arif-winanda-lubis-190b0527" target="_blank" rel="noreferrer" aria-label="LinkedIn">
               <FaLinkedin />
             </a>
-            <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram">
+            <a href="https://www.instagram.com/ariflubis._/" target="_blank" rel="noreferrer" aria-label="Instagram">
               <FaInstagram />
             </a>
           </div>
