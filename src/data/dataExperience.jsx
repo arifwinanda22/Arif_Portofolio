@@ -7,7 +7,7 @@ import sreLogo from "../assets/sre-logo.png";
 import azureLogo from "../assets/azure-logo.png";
 import udemyLogo from "../assets/udemy-logo.png";
 import codingStudioLogo from "../assets/coding-studio-logo.png";
-import sanditelPreview from "../assets/Sanditel.png";
+import sanditelPreview from "../assets/Sanditel-Portfolio.png";
 import webPortoPreview from "../assets/WebPorto.png";
 import toeflItp from "../assets/toefl-itp-logo.jpeg";
 import magangDiskominfo from "../assets/MagangDiskominfo6.png";

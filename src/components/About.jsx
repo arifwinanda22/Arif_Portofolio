@@ -38,7 +38,7 @@ function About() {
             </h2>
 
             <p className="about-description">
-              An Information Technology graduate from Telkom University specializing in full-stack software development, IoT system integration, and enterprise-grade data engineering. Experienced in architecting secure government and B2B platforms reinforced by Role-Based Access Control (RBAC), digital governance, and automated risk mitigation controls.
+              An Information Technology fresh graduate from Telkom University specializing in full-stack software development, IoT system integration, and enterprise-grade data engineering. Experienced in architecting secure government and B2B platforms reinforced by Role-Based Access Control (RBAC), digital governance, and automated risk mitigation controls.
             </p>
 
             {/* 3 Highlight Statistik */}
