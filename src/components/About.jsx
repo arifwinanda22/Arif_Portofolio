@@ -1,129 +1,112 @@
 // src/components/About.jsx
-import '../styles/About.css'
-import { motion } from 'framer-motion';
-
-// Import Icons
-import { 
-  FaHtml5, FaCss3, FaPhp, FaLaravel, FaJava, FaReact, FaDatabase,
-  // Tambahkan icon Office versi FontAwesome (Fa) disini:
-  FaFileExcel, FaFileWord, FaFilePowerpoint 
-} from "react-icons/fa";
-
-import { FaFlutter } from "react-icons/fa6";
-import { IoLogoJavascript } from "react-icons/io";
-// Hapus import 'si' yang bermasalah jika tidak dipakai lagi
-// import { SiMicrosoftword, SiMicrosoftexcel, SiMicrosoftpowerpoint } from "react-icons/si"; 
+import "../styles/About.css";
+import { FaHtml5, FaCss3Alt, FaJs, FaNodeJs, FaPhp, FaLaravel, FaJava, FaDatabase, FaPython, FaFileExcel, FaFileWord, FaFilePowerpoint, FaArrowRight } from "react-icons/fa";
+import { SiFlutter, SiNextdotjs } from "react-icons/si";
+import profileCirclePic from "../assets/Candid-Photo.jpeg";
+import cvFile from "../assets/CV ATS Arif Winanda Lubis.pdf";
 
 function About() {
-  
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1, delayChildren: 0.2 }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
-  };
-
-  // --- DATA HARD SKILLS (Teknis) ---
-  const hardSkills = [
-    { icon: <FaHtml5 />, name: "HTML5" },
-    { icon: <FaCss3 />, name: "CSS3" },
-    { icon: <IoLogoJavascript />, name: "JavaScript" },
-    { icon: <FaReact />, name: "React" },
-    { icon: <FaPhp />, name: "PHP" },
-    { icon: <FaLaravel />, name: "Laravel" },
-    { icon: <FaJava />, name: "Java" },
-    { icon: <FaFlutter />, name: "Flutter" },
-    { icon: <FaDatabase />, name: "SQL" },
-    
-    // GANTI KE ICON BARU (FontAwesome)
-    { icon: <FaFileExcel />, name: "Excel" },
-    { icon: <FaFileWord />, name: "Word" },
-    { icon: <FaFilePowerpoint />, name: "PowerPoint" },
-  ];
-
-  // --- DATA SOFT SKILLS (Interpersonal - Dari CV) ---
-  const softSkills = [
-    "Teamwork & Collaboration",
-    "Problem Solving",
-    "Critical Thinking",
-    "Communication",
-    "Attention to Detail",
-    "Creativity & Innovation",
-    "Responsibility",
-    "Time Management"
-  ];
-
   return (
-    <section id="about">
-        <motion.div 
-          className="wrapper"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-        >
-            
-            <motion.h3 variants={itemVariants}>About Me</motion.h3>
-            
-            {/* DESKRIPSI DIRI */}
-            <motion.div className="about-text-card" variants={itemVariants}>
-              <p>
-                I am an fresh graduate <strong>Information Technology Student</strong> at Telkom University with a strong background in software development. I have hands-on experience building web and mobile applications using <strong>any frameworks (React, Laravel, Flutter, etc.) and also had experience building an intelligent system to make a model to improve skills with data engineer for solving at software environment and hardware environments, including the Internet of Things (IoT)</strong>.
-              </p>
-              <br/>
-              <p>
-                Possessing strong <strong>analytical and problem-solving skills</strong>, I am a competent team player who excels in communication and precision. I am committed to continuous learning and contributing professionally to the technology industry.
-              </p>
-            </motion.div>
-        
-            {/* --- BAGIAN SKILLS --- */}
-            <div className="skills-split-container">
-              
-              {/* BAGIAN 1: HARD SKILLS */}
-              <motion.div className="skills-category" variants={itemVariants}>
-                <h4>Hard Skills</h4>
-                <div className="skills-grid">
-                    {hardSkills.map((item, index) => (
-                       <motion.div 
-                          key={index}
-                          whileHover={{ scale: 1.1, color: "#38bdf8", borderColor: "#38bdf8" }}
-                          className="skill-card-icon"
-                          title={item.name}
-                       >
-                          {item.icon}
-                          <span>{item.name}</span>
-                       </motion.div>
-                    ))}
-                </div>
-              </motion.div>
-
-              {/* BAGIAN 2: SOFT SKILLS */}
-              <motion.div className="skills-category" variants={itemVariants}>
-                <h4>Soft Skills</h4>
-                <div className="soft-skills-grid">
-                    {softSkills.map((skill, index) => (
-                       <motion.div 
-                          key={index}
-                          whileHover={{ scale: 1.05, backgroundColor: "rgba(56, 189, 248, 0.2)" }}
-                          className="soft-skill-badge"
-                       >
-                          {skill}
-                       </motion.div>
-                    ))}
-                </div>
-              </motion.div>
-
+    <section id="about" className="about-modern">
+      <div className="about-container">
+        {/* Bagian Atas: Layout 2 Kolom seperti Referensi */}
+        <div className="about-top-grid">
+          {/* Kolom Kiri: Foto Lingkaran & Floating Skill Tags */}
+          <div className="about-visual-col">
+            <div className="about-circle-bg">
+              <img src={profileCirclePic} alt="Arif Winanda Lubis" className="about-circle-img" />
             </div>
 
-        </motion.div>
+            <div className="skill-pill-cluster">
+              <span className="pill-tag accent-blue">Backend Enthusiast</span>
+              <span className="pill-tag accent-dark">RBAC &amp; Data Security</span>
+              <span className="pill-tag accent-green">Full-Stack Web</span>
+              <span className="pill-tag accent-dark">IoT &amp; AI Systems</span>
+              <span className="pill-tag accent-blue">IT Risk Management</span>
+            </div>
+          </div>
+
+          
+          <div className="about-content-col">
+            <div className="about-eyebrow">
+              
+              <span>About Me</span>
+            </div>
+
+            <h2 className="about-heading">
+              Who is <span className="name-accent">Arif Winanda Lubis?</span>
+            </h2>
+
+            <p className="about-description">
+              An Information Technology graduate from Telkom University specializing in full-stack software development, IoT system integration, and enterprise-grade data engineering. Experienced in architecting secure government and B2B platforms reinforced by Role-Based Access Control (RBAC), digital governance, and automated risk mitigation controls.
+            </p>
+
+            {/* 3 Highlight Statistik */}
+            <div className="about-stats-row">
+              <div className="stat-item">
+                <h3>8+</h3>
+                <p>Projects Completed</p>
+              </div>
+              <div className="stat-item">
+                <h3>3.39</h3>
+                <p>GPA Telkom University</p>
+              </div>
+              <div className="stat-item">
+                <h3>1-2 Yrs</h3>
+                <p>Hands-on Experience</p>
+              </div>
+            </div>
+
+            {/* Tombol Download CV & Signature */}
+            <div className="about-cta-row">
+              <a href={cvFile} download="CV ATS Arif Winanda Lubiss.pdf" className="about-cv-pill">
+                <span className="cv-text">Download CV</span>
+                <span className="cv-icon"><FaArrowRight /></span>
+              </a>
+              <span className="about-signature">Arif Winanda</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Bagian Bawah: Hard Skills & Soft Skills (Kontras Tinggi) */}
+        <div className="skills-showcase-grid">
+          <div className="skill-card-box">
+            <h3 className="skill-box-title">Hard Skills</h3>
+            <div className="hard-skills-icons">
+              <div className="icon-item"><FaHtml5 color="#e34f26" /><span>HTML5</span></div>
+              <div className="icon-item"><FaCss3Alt color="#1572b6" /><span>CSS3</span></div>
+              <div className="icon-item"><FaJs color="#eab308" /><span>JavaScript</span></div>
+              <div className="icon-item"><SiNextdotjs color="#06b6d4" /><span>Next.js</span></div>
+              <div className="icon-item"><FaNodeJs color="#339933" /><span>Node.js</span></div>
+              <div className="icon-item"><FaPhp color="#4f5d95" /><span>PHP</span></div>
+              <div className="icon-item"><FaLaravel color="#ff2d20" /><span>Laravel</span></div>
+              <div className="icon-item"><FaJava color="#ea580c" /><span>Java</span></div>
+              <div className="icon-item"><FaPython color="#3776ab" /><span>Python</span></div>
+              <div className="icon-item"><SiFlutter color="#0284c7" /><span>Flutter</span></div>
+              <div className="icon-item"><FaDatabase color="#0f172a" /><span>SQL</span></div>
+              <div className="icon-item"><FaFileExcel color="#16a34a" /><span>Excel</span></div>
+              <div className="icon-item"><FaFileWord color="#2563eb" /><span>Word</span></div>
+              <div className="icon-item"><FaFilePowerpoint color="#dc2626" /><span>PowerPoint</span></div>
+            </div>
+          </div>
+
+          <div className="skill-card-box">
+            <h3 className="skill-box-title">Soft Skills</h3>
+            <div className="soft-skills-pills">
+              <span>Teamwork &amp; Collaboration</span>
+              <span>Problem Solving</span>
+              <span>Critical Thinking</span>
+              <span>Communication</span>
+              <span>Attention to Detail</span>
+              <span>Creativity &amp; Innovation</span>
+              <span>Responsibility</span>
+              <span>Time Management</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
-  )
+  );
 }
 
 export default About;

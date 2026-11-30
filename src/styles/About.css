@@ -1,147 +1,260 @@
 /* src/styles/About.css */
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Playfair+Display:ital,wght@0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
-#about {
-  background: transparent; 
-  position: relative;
-  padding: 100px 0;
+.about-modern {
+  padding: 100px 24px;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
-#about > .wrapper {
-  margin: auto;
-  width: 90%;
-  max-width: 1100px; /* Lebar diperbesar dikit biar muat 2 kolom */
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.about-container {
+  max-width: 1140px;
+  margin: 0 auto;
 }
 
-/* Judul Utama */
-#about > .wrapper > h3 {
-  font-size: 3rem;
-  margin-bottom: 40px;
-  font-family: "Kanit", sans-serif;
-  color: var(--accent-color);
-  text-transform: uppercase;
-  text-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
-}
-
-#about > .wrapper > h3::after { display: none; }
-
-/* Kartu Deskripsi */
-.about-text-card {
-  background: rgba(30, 41, 59, 0.6); 
-  backdrop-filter: blur(12px); 
-  padding: 40px;
-  border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.1); 
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
-  margin-bottom: 60px;
-  width: 100%;
-}
-
-#about > .wrapper p {
-  text-align: justify;
-  line-height: 1.8;
-  color: #f1f5f9;
-  font-size: 1.1rem;
-}
-
-/* --- CONTAINER PEMBAGI 2 KOLOM --- */
-.skills-split-container {
+.about-top-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr; /* Kiri Hard Skill, Kanan Soft Skill */
-  gap: 50px;
-  width: 100%;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 60px;
+  align-items: center;
+  margin-bottom: 72px;
 }
 
-.skills-category h4 {
-  text-align: center;
-  font-size: 1.8rem;
-  margin-bottom: 25px;
-  font-family: "Kanit", sans-serif;
-  color: var(--text-primary);
-  text-transform: uppercase;
-  border-bottom: 2px solid var(--accent-color);
-  display: inline-block;
-  padding-bottom: 5px;
-  
-  /* Trik agar border bottom pas di tengah */
+/* Visual Lingkaran Kiri */
+.about-visual-col {
   position: relative;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-/* --- GAYA HARD SKILLS (Icons) --- */
-.skills-grid {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
-.skill-card-icon {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  
-  width: 90px;
-  height: 100px;
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 15px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  cursor: pointer;
-  transition: all 0.3s ease;
-  padding: 10px;
 }
 
-.skill-card-icon svg {
-  font-size: 2.5rem;
-  margin-bottom: 8px;
-  color: var(--text-secondary);
+.about-circle-bg {
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0284c7 0%, #10b981 100%);
+  padding: 8px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(2, 132, 199, 0.2);
 }
 
-.skill-card-icon span {
-  font-size: 0.9rem;
-  color: var(--text-primary);
-  font-weight: 500;
+.about-circle-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  background-color: #e2e8f0;
 }
 
-/* --- GAYA SOFT SKILLS (Badges) --- */
-.soft-skills-grid {
+.skill-pill-cluster {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 15px;
-  align-content: flex-start; /* Agar badge mulai dari atas */
+  gap: 8px;
+  max-width: 340px;
+  margin-top: -36px;
+  z-index: 2;
 }
 
-.soft-skill-badge {
-  background: transparent;
-  color: var(--text-primary);
-  border: 1px solid var(--accent-color); /* Border biru neon */
-  padding: 10px 20px;
-  border-radius: 50px; /* Bentuk kapsul */
+.pill-tag {
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.15);
+}
+
+.pill-tag.accent-blue { background: #0284c7; transform: rotate(-2deg); }
+.pill-tag.accent-green { background: #10b981; transform: rotate(2deg); }
+.pill-tag.accent-dark { background: #0f172a; transform: rotate(-1deg); }
+
+/* Konten Kanan */
+.about-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #64748b;
+  margin-bottom: 14px;
+}
+
+.eyebrow-line {
+  width: 28px;
+  height: 2px;
+  background-color: #b45309; /* Aksen garis emas hangat yang elegan */
+}
+
+.about-heading {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: #0f172a; /* Midnight Slate */
+  margin: 0 0 20px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.about-heading .name-accent {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  font-style: normal;
+  color: #1e3a8a; /* Deep Royal Navy - berwibawa & formal */
+  border-bottom: 2px solid rgba(180, 83, 9, 0.35); /* Garis bawah tipis bernuansa emas */
+  padding-bottom: 2px;
+}
+
+.about-description {
   font-size: 1rem;
-  font-weight: 500;
-  cursor: default;
-  transition: all 0.3s ease;
-  box-shadow: 0 0 10px rgba(56, 189, 248, 0.1);
+  line-height: 1.7;
+  color: #475569;
+  margin-bottom: 28px;
 }
 
-/* --- RESPONSIVE HP --- */
-@media only screen and (max-width: 900px) {
-  /* Di HP jadi 1 kolom tumpuk ke bawah */
-  .skills-split-container {
+.about-stats-row {
+  display: flex;
+  gap: 36px;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.stat-item h3 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #0284c7;
+  margin: 0 0 4px;
+}
+
+.stat-item p {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin: 0;
+}
+
+.about-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.about-cv-pill {
+  display: inline-flex;
+  align-items: center;
+  background: #10b981;
+  border-radius: 30px;
+  padding: 4px;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
+  transition: transform 0.2s ease;
+}
+
+.about-cv-pill:hover {
+  transform: translateY(-2px);
+}
+
+.about-cv-pill .cv-text {
+  background: #0f172a;
+  color: #ffffff;
+  padding: 10px 22px;
+  border-radius: 26px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.about-cv-pill .cv-icon {
+  color: #ffffff;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+}
+
+.about-signature {
+  font-family: 'Caveat', cursive;
+  font-size: 1.9rem;
+  color: #0284c7;
+}
+
+/* Hard Skills & Soft Skills Cards */
+.skills-showcase-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.skill-card-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 24px;
+  padding: 28px;
+}
+
+.skill-box-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 22px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #0284c7;
+  display: inline-block;
+}
+
+.hard-skills-icons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.icon-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  padding: 12px 8px;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  font-size: 1.8rem;
+}
+
+.icon-item span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.soft-skills-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.soft-skills-pills span {
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  padding: 9px 16px;
+  border-radius: 25px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.soft-skills-pills span:hover {
+  border-color: #0284c7;
+  color: #0284c7;
+  background: #f0f9ff;
+}
+
+@media (max-width: 900px) {
+  .about-top-grid, .skills-showcase-grid {
     grid-template-columns: 1fr;
-    gap: 40px;
   }
-  
-  .about-text-card {
-    padding: 25px;
-  }
-  
-  #about > .wrapper > h3 {
-    font-size: 2.5rem;
-  }
+  .about-content-col { text-align: center; }
+  .about-eyebrow, .about-stats-row, .about-cta-row { justify-content: center; }
+  .hard-skills-icons { grid-template-columns: repeat(3, 1fr); }
 }

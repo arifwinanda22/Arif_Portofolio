@@ -2,7 +2,7 @@
 import "../styles/Header.css";
 import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
 import { HashLink } from "react-router-hash-link";
-import profilePic from "../assets/PP2.jpg";
+import profilePic from "../assets/PP3.jpeg";
 import sanditelImg from "../assets/Sanditel.png";
 
 function Header() {
@@ -13,12 +13,16 @@ function Header() {
         {/* Sisi Kiri: Perkenalan & CTA */}
         <div className="hero-left">
           <div className="hero-badge">
-            <span>IT DEVELOPER &amp; BACKEND ENTHUSIAST</span>
+            <span>IT DEVELOPER ENTHUSIAST</span>
           </div>
 
           <h1 className="hero-title">
-            Hello, I&apos;m <span className="highlight-text">Arif Winanda Lubis</span> innovating building scalable &amp; secure digital solutions.
-          </h1>
+  Hello, I&apos;m <br />
+  <span className="highlight-text">Arif Winanda Lubis</span>
+  <span className="hero-tagline">
+   Innovate to  Building scalable &amp; secure digital solutions.
+  </span>
+</h1>
 
           <p className="hero-subtitle">
             Information Technology Fresh Graduate from Telkom University specializing in Software Development and Backend Architecture, Internet of Things (IoT), Data Analytics, and Risk Management Security. Passionate about creating innovative solutions that drive efficiency and enhance user experiences.

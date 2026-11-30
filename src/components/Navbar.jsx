@@ -5,7 +5,7 @@ import { FaBars } from "react-icons/fa";
 import { IoMdClose } from "react-icons/io";
 import { HashLink } from "react-router-hash-link";
 import { Link } from "react-router-dom";
-import cvFile from "../assets/CV_ATS_Arif Winanda Lubis (1).pdf";
+import cvFile from "../assets/CV ATS Arif Winanda Lubis.pdf";
 
 function Navbar() {
   const [statusTampil, setStatusTampil] = useState("");
@@ -34,7 +34,7 @@ function Navbar() {
           </ul>
         </div>
 
-        <a href={cvFile} download="CV_Arif_Winanda_Lubis.pdf" className="nav-cta-btn">
+        <a href={cvFile} download="CV ATS Arif Winanda Lubis.pdf" className="nav-cta-btn">
           Download CV
         </a>
       </div>

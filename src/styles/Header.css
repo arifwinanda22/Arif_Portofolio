@@ -44,18 +44,29 @@
 }
 
 .hero-title {
-  font-size: 3rem;
-  line-height: 1.18;
+  font-size: 2.75rem;
+  line-height: 1.22;
   font-weight: 800;
   color: #0f172a;
   margin-bottom: 20px;
 }
 
 .hero-title .highlight-text {
-  background: linear-gradient(120deg, #0284c7, #10b981);
+  display: inline-block;
+  white-space: nowrap; 
+  color:  #b91c1c; /* Red-700 */
+  background: none;
   -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  /* -webkit-text-fill-color: transparent; */
 }
+
+.hero-tagline {
+  display: block;
+  font-size: 2.25rem;
+  margin-top: 6px;
+  color: #1e293b;
+}
+
 
 .hero-subtitle {
   font-size: 1.05rem;
@@ -223,4 +234,16 @@
   .hero-actions, .hero-socials { justify-content: center; }
   .floating-badge-card { left: 10px; }
   .floating-project-preview { right: 10px; }
+}
+
+@media (max-width: 540px) {
+  .hero-title {
+    font-size: 2.1rem;
+  }
+  .hero-title .highlight-text {
+    white-space: normal;
+  }
+  .hero-tagline {
+    font-size: 1.75rem;
+  }
 }
