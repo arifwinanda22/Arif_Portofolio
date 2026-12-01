@@ -185,7 +185,6 @@ function DetailPortfolio() {
           </div>
         </div>
       </section>
-      <Footer />
     </>
   );
 }
